@@ -4,34 +4,38 @@ const stats = [
   {
     number: "500+",
     title: "Successful Financing",
-    description: "Helping customers own gadgets, vehicles and solar solutions.",
+    description:
+      "Helping customers own gadgets, vehicles and solar solutions.",
   },
   {
     number: "24hrs",
     title: "Approval Time",
-    description: "Fast processing for eligible financing applications.",
+    description:
+      "Fast processing for eligible financing applications.",
   },
   {
     number: "100%",
     title: "Transparent Process",
-    description: "Clear repayment plans with no hidden surprises.",
+    description:
+      "Clear repayment plans with no hidden surprises.",
   },
   {
     number: "5★",
     title: "Customer Experience",
-    description: "Dedicated support before, during and after financing.",
+    description:
+      "Dedicated support before, during and after financing.",
   },
 ];
 
 export default function StatsBanner() {
   return (
-    <div className="relative overflow-hidden rounded-[42px] py-24">
+    <section className="relative overflow-hidden py-24">
 
       {/* Background */}
 
       <div className="absolute inset-0 bg-gradient-to-r from-[#081C4B] via-[#0A2E73] to-[#1246B3]" />
 
-      {/* Glow */}
+      {/* Ambient Glow */}
 
       <div className="absolute -left-24 top-0 h-80 w-80 rounded-full bg-blue-300/20 blur-[140px]" />
 
@@ -48,7 +52,7 @@ export default function StatsBanner() {
         }}
       />
 
-      <div className="relative mx-auto max-w-7xl px-8">
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
 
         <motion.div
           initial={{
@@ -65,7 +69,7 @@ export default function StatsBanner() {
           viewport={{
             once: true,
           }}
-          className="grid gap-10 md:grid-cols-2 xl:grid-cols-4"
+          className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4"
         >
 
           {stats.map((stat, index) => (
@@ -94,15 +98,15 @@ export default function StatsBanner() {
               className="rounded-3xl border border-white/10 bg-white/5 p-8 text-center backdrop-blur-xl transition-all duration-300 hover:border-[#D4A13A]/40 hover:bg-white/10"
             >
 
-              <h2 className="text-5xl font-black text-white lg:text-6xl">
+              <h2 className="text-4xl font-black text-white sm:text-5xl lg:text-6xl">
                 {stat.number}
               </h2>
 
-              <h3 className="mt-5 text-2xl font-bold text-white">
+              <h3 className="mt-5 text-xl font-bold text-white lg:text-2xl">
                 {stat.title}
               </h3>
 
-              <p className="mt-4 leading-8 text-blue-100">
+              <p className="mt-4 text-sm leading-7 text-blue-100 sm:text-base">
                 {stat.description}
               </p>
 
@@ -114,6 +118,6 @@ export default function StatsBanner() {
 
       </div>
 
-    </div>
+    </section>
   );
 }

@@ -13,9 +13,9 @@ export default function DeviceCard() {
         y: -12,
       }}
       transition={{
-        duration: .35,
+        duration: 0.35,
       }}
-      className="group relative overflow-hidden rounded-[42px] bg-gradient-to-br from-[#081C4B] via-[#0A2E73] to-[#2563EB] p-10 shadow-[0_40px_90px_rgba(11,39,94,.35)]"
+      className="group relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#081C4B] via-[#0A2E73] to-[#2563EB] p-6 sm:p-8 lg:rounded-[42px] lg:p-10 shadow-[0_40px_90px_rgba(11,39,94,.35)]"
     >
       {/* Decorative blobs */}
 
@@ -25,17 +25,17 @@ export default function DeviceCard() {
 
       {/* Grid */}
 
-      <div className="relative grid items-center gap-10 lg:grid-cols-2">
+      <div className="relative grid items-center gap-12 lg:grid-cols-2">
 
         {/* LEFT */}
 
         <div>
 
-          <span className="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold tracking-[4px] text-[#D4A13A] backdrop-blur">
+          <span className="inline-block rounded-full bg-white/10 px-4 py-2 text-xs sm:text-sm font-semibold tracking-[3px] sm:tracking-[4px] text-[#D4A13A] backdrop-blur">
             PREMIUM DEVICES
           </span>
 
-          <h2 className="mt-8 text-5xl font-black leading-tight text-white">
+          <h2 className="mt-6 text-4xl font-black leading-tight text-white sm:text-5xl lg:mt-8 lg:text-6xl">
 
             Own Premium
             <br />
@@ -44,15 +44,15 @@ export default function DeviceCard() {
 
           </h2>
 
-          <p className="mt-8 max-w-lg text-lg leading-8 text-blue-100">
+          <p className="mt-6 max-w-lg text-base leading-7 text-blue-100 sm:text-lg sm:leading-8 lg:mt-8">
 
-            Finance flagship smartphones, MacBooks,
-            tablets and accessories with affordable
-            monthly repayments.
+            Finance flagship smartphones,
+            MacBooks, tablets and accessories
+            with affordable monthly repayments.
 
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3 lg:mt-10">
 
             {[
               "iPhone",
@@ -64,7 +64,7 @@ export default function DeviceCard() {
 
               <span
                 key={item}
-                className="rounded-full bg-white/10 px-5 py-3 text-sm text-white backdrop-blur"
+                className="rounded-full bg-white/10 px-4 py-2 text-xs sm:px-5 sm:py-3 sm:text-sm text-white backdrop-blur"
               >
                 {item}
               </span>
@@ -73,7 +73,7 @@ export default function DeviceCard() {
 
           </div>
 
-          <button className="group/button mt-10 flex items-center gap-3 rounded-2xl bg-white px-7 py-4 font-bold text-[#081C4B] transition duration-300 hover:gap-5">
+          <button className="group/button mt-8 flex w-full items-center justify-center gap-3 rounded-2xl bg-white px-7 py-4 font-bold text-[#081C4B] transition duration-300 hover:gap-5 sm:mt-10 sm:w-fit">
 
             Explore Devices
 
@@ -88,7 +88,11 @@ export default function DeviceCard() {
 
         {/* RIGHT */}
 
-        <div className="relative h-[430px]">
+        <div className="relative mx-auto h-[320px] w-full max-w-[360px] sm:h-[380px] sm:max-w-[430px] lg:h-[430px] lg:max-w-none">
+
+          {/* Glow */}
+
+          <div className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 blur-[100px] sm:h-56 sm:w-56 sm:blur-[120px]" />
 
           {/* MacBook */}
 
@@ -101,8 +105,8 @@ export default function DeviceCard() {
               repeat: Infinity,
             }}
             src={macbook}
-            alt=""
-            className="absolute bottom-0 left-0 w-[360px] drop-shadow-[0_30px_35px_rgba(0,0,0,.45)]"
+            alt="MacBook"
+            className="absolute bottom-0 left-0 w-[260px] drop-shadow-[0_30px_35px_rgba(0,0,0,.45)] sm:w-[310px] lg:w-[360px]"
           />
 
           {/* iPhone */}
@@ -117,8 +121,8 @@ export default function DeviceCard() {
               repeat: Infinity,
             }}
             src={iphone}
-            alt=""
-            className="absolute right-5 top-2 z-20 w-[170px]"
+            alt="iPhone"
+            className="absolute right-2 top-2 z-20 w-[120px] sm:right-4 sm:w-[145px] lg:right-5 lg:w-[170px]"
           />
 
           {/* Watch */}
@@ -132,8 +136,8 @@ export default function DeviceCard() {
               repeat: Infinity,
             }}
             src={watch}
-            alt=""
-            className="absolute left-8 top-8 z-30 w-[90px]"
+            alt="Smart Watch"
+            className="absolute left-2 top-6 z-30 w-[65px] sm:left-5 sm:w-[78px] lg:left-8 lg:top-8 lg:w-[90px]"
           />
 
           {/* AirPods */}
@@ -147,13 +151,9 @@ export default function DeviceCard() {
               repeat: Infinity,
             }}
             src={airpods}
-            alt=""
-            className="absolute bottom-12 right-0 w-[110px]"
+            alt="AirPods"
+            className="absolute bottom-8 right-0 w-[80px] sm:w-[95px] lg:bottom-12 lg:w-[110px]"
           />
-
-          {/* Glow */}
-
-          <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/20 blur-[120px]" />
 
         </div>
 

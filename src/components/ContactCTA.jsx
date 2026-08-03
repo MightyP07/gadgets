@@ -15,6 +15,8 @@ import {
 import { useState } from "react";
 
 export default function ContactCTA() {
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -37,13 +39,59 @@ export default function ContactCTA() {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    console.log(form);
+  setLoading(true);
 
-    alert("Application Submitted Successfully!");
-  };
+  try {
+    const response = await fetch(
+      "https://formspree.io/f/mrennajq",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(form),
+      }
+    );
+
+    if (response.ok) {
+
+      setSuccess(true);
+
+     setForm({
+  name: "",
+  email: "",
+  phone: "",
+  whatsapp: "",
+  address: "",
+  experience: "",
+  meeting: "",
+  guarantorName: "",
+  guarantorPhone: "",
+  referral: "",
+  commission: "",
+  start: "",
+});
+
+    } else {
+
+      alert("Something went wrong. Please try again.");
+
+    }
+
+  } catch (error) {
+
+    alert("Network error. Please try again.");
+
+  } finally {
+
+    setLoading(false);
+
+  }
+};
 
   return (
     <section
@@ -213,6 +261,14 @@ export default function ContactCTA() {
               Complete the application below and our recruitment
               team will contact you.
             </p>
+
+            {
+  success && (
+    <div className="mb-8 rounded-2xl border border-green-300 bg-green-50 p-5 text-green-700">
+      ✅ Application submitted successfully. Our recruitment team will contact you shortly.
+    </div>
+  )
+}
 
             <form
               onSubmit={handleSubmit}
@@ -519,11 +575,12 @@ export default function ContactCTA() {
               {/* Submit */}
 
               <button
-                type="submit"
-                className="group mt-10 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#D4A13A] to-[#F0C86A] py-5 text-lg font-bold text-black shadow-lg transition duration-300 hover:scale-[1.02] hover:shadow-2xl"
-              >
+  type="submit"
+  disabled={loading}
+  className="group mt-10 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#D4A13A] to-[#F0C86A] py-5 text-lg font-bold text-black shadow-lg transition duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-70"
+>
 
-                Submit Application
+                {loading ? "Submitting..." : "Submit Application"}
 
                 <ArrowRight
                   size={20}
